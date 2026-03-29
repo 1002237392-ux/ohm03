@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ تحدي أبطال الكهرباء - مهمة قانون أوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1f4037 0%, #99f2c8 100%);
+            color: #333; margin: 0; padding: 20px;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        .container {
+            background-color: #ffffff; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            max-width: 750px; width: 100%; padding: 30px; border: 5px solid #FFD700; position: relative;
+        }
+        .header { text-align: center; border-bottom: 3px dashed #ddd; padding-bottom: 15px; margin-bottom: 25px; }
+        h1 { color: #ff5e62; font-size: 2.5em; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .score-board {
+            background: #222; color: #FFD700; display: inline-block; padding: 10px 25px;
+            border-radius: 50px; font-size: 1.5em; font-weight: 900; margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 2px solid #FFD700;
+        }
+        .card {
+            background: #f8f9fa; border-radius: 15px; padding: 20px; margin-bottom: 20px;
+            border-right: 6px solid #00c6ff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h2 { color: #007BFF; margin-top: 0; }
+        .btn-lab {
+            display: block; background: linear-gradient(to right, #00c6ff, #0072ff); color: white;
+            text-align: center; padding: 15px; border-radius: 10px; text-decoration: none;
+            font-weight: bold; font-size: 1.2em; transition: transform 0.2s; box-shadow: 0 4px 10px rgba(0,114,255,0.4);
+        }
+        .btn-lab:hover { transform: translateY(-5px); }
+        
+        .gender-selection {
+            display: flex; justify-content: center; gap: 20px; margin-bottom: 15px; font-size: 1.2em; font-weight: bold;
+        }
+        .gender-selection label { cursor: pointer; background: #e9ecef; padding: 10px 20px; border-radius: 10px; border: 2px solid #ccc; transition: 0.3s; }
+        .gender-selection input[type="radio"] { display: none; }
+        .gender-selection input[type="radio"]:checked + label { background: #007BFF; color: white; border-color: #0056b3; }
+
+        .student-name-input {
+            width: 100%; padding: 15px; font-size: 1.2em; border: 3px solid #00c6ff; border-radius: 10px;
+            margin-bottom: 20px; font-family: 'Cairo', sans-serif; box-sizing: border-box; text-align: center;
+        }
+
+        .question { margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .question p { font-weight: bold; font-size: 1.2em; color: #444; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn {
+            background: #e9ecef; border: 2px solid #dee2e6; padding: 12px; border-radius: 10px;
+            cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 1.1em; font-weight: bold;
+            text-align: right; transition: all 0.3s;
+        }
+        .option-btn:hover:not(:disabled) { background: #d3d9df; border-color: #adb5bd; }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.8; }
+        .correct { background: #d4edda !important; border-color: #28a745 !important; color: #155724; }
+        .wrong { background: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+        
+        .rating { display: flex; flex-direction: row-reverse; justify-content: center; gap: 10px; font-size: 2.5em; margin: 10px 0; }
+        .rating input { display: none; }
+        .rating label { color: #ddd; cursor: pointer; transition: color 0.2s; margin: 0; }
+        .rating input:checked ~ label, .rating label:hover, .rating label:hover ~ label { color: #FFD700; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+        
+        .btn-submit {
+            background: linear-gradient(to right, #11998e, #38ef7d); color: white; border: none; padding: 18px 30px; font-size: 1.3em;
+            border-radius: 15px; cursor: pointer; width: 100%; font-weight: bold; font-family: 'Cairo', sans-serif; transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(56,239,125,0.4); margin-top: 15px;
+        }
+        .btn-submit:hover { transform: scale(1.02); }
+
+        /* تنسيق الشهادة */
+        .certificate-wrapper { width: 100%; max-width: 800px; margin: 0 auto; position: relative; }
+        .certificate-box {
+            width: 100%; padding-top: 75%; 
+            background-image: url('https://i.postimg.cc/9Q7NpmHx/ohmcard.jpg'); 
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            border-radius: 15px; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .cert-name-text {
+            position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+            color: #fff; font-size: 3vw; font-weight: 900; text-shadow: 2px 2px 4px #000; width: 80%; text-align: center;
+        }
+        .cert-score-text {
+            position: absolute; top: 69%; right: 21%; color: #FFD700; font-size: 2.5vw;
+            font-weight: 900; text-shadow: 2px 2px 4px #000; text-align: center; width: 15%;
+        }
+        .cert-rating-text {
+            position: absolute; top: 69%; left: 17%; color: #FFD700; font-size: 2.5vw;
+            font-weight: 900; text-shadow: 2px 2px 4px #000; text-align: center; width: 15%;
+        }
+        
+        #loading { display: none; text-align: center; font-size: 1.5em; color: #fff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="quizContainer">
+    <div class="header">
+        <h1>⚡ تحدي أبطال الكهرباء ⚡</h1>
+        <p>حدد البيانات، افتح محاكاة PhET، وأجب عن الأسئلة لجمع المصابيح الـ 10!</p>
+        
+        <div class="gender-selection">
+            <input type="radio" name="gender" id="male" value="M" checked>
+            <label for="male">👨‍🎓 أنا طالب</label>
+            <input type="radio" name="gender" id="female" value="F">
+            <label for="female">👩‍🎓 أنا طالبة</label>
+        </div>
+
+        <input type="text" id="studentName" class="student-name-input" placeholder="اكتب اسمك الثلاثي هنا..." required>
+        <div class="score-board">
+            المصابيح: <span id="scoreDisplay">0</span> / 10 💡
+        </div>
+    </div>
+
+    <div class="card" style="border-color: #ff5e62;">
+        <h2>🎮 الخطوة 1: افتح المختبر الافتراضي</h2>
+        <p>ملاحظة: <strong>لن تتمكن</strong> من الإجابة عن الأسئلة التالية بشكل صحيح بدون استخدام المختبر وتجربة الأرقام فيه!</p>
+        <a href="https://phet.colorado.edu/ar_SA/simulations/ohms-law" target="_blank" class="btn-lab">🔬 افتح مختبر PhET في نافذة جديدة</a>
+    </div>
+
+    <div class="card" style="border-color: #FFD700;">
+        <h2>🧠 الخطوة 2: تحديات المحاكاة (10 أسئلة)</h2>
+        <div id="dynamicQuestionsContainer"></div>
+    </div>
+
+    <div class="card" style="border-color: #28a745;">
+        <h2>⭐ الخطوة 3: التقييم والإرسال</h2>
+        <p style="text-align: center; font-weight: bold;">ما تقييمك لهذه المغامرة العلمية؟</p>
+        <div class="rating">
+            <input type="radio" name="star" id="star5" value="5"><label for="star5">★</label>
+            <input type="radio" name="star" id="star4" value="4"><label for="star4">★</label>
+            <input type="radio" name="star" id="star3" value="3"><label for="star3">★</label>
+            <input type="radio" name="star" id="star2" value="2"><label for="star2">★</label>
+            <input type="radio" name="star" id="star1" value="1"><label for="star1">★</label>
+        </div>
+    </div>
+
+    <button class="btn-submit" onclick="submitAndShowResult()" id="submitBtn">🚀 إنهاء التحدي وإرسال النتيجة</button>
+</div>
+
+<div id="loading">جاري معالجة نتيجتك وإصدار الشهادة... ⏳</div>
+
+<div class="container" id="resultContainer" style="display: none; background: transparent; border: none; box-shadow: none;">
+    <h2 id="finalMessage" style="text-align: center; color: #fff; text-shadow: 2px 2px 5px #000; font-size: 2em; margin-bottom: 20px;"></h2>
+    <div class="certificate-wrapper">
+        <div class="certificate-box" id="certificateContent">
+            <div class="cert-name-text" id="certName">الاسم</div>
+            <div class="cert-score-text" id="certScore">0/10</div>
+            <div class="cert-rating-text" id="certRating">5/5</div>
+        </div>
+    </div>
+    <button class="btn-submit" onclick="downloadImage()" style="background: linear-gradient(to right, #f12711, #f5af19); margin-top: 30px;">
+        📥 تحميل النتيجة كصورة
+    </button>
+</div>
+
+<script>
+    // قائمة بـ 10 أسئلة تعتمد على المحاكاة
+    const allQuestions = [
+        { q: "اضبط الجهد (V) على 4.5V والمقاومة (R) على 500Ω في المحاكاة. كم تبلغ شدة التيار (I) المعروضة؟", ans: ["9.0 mA", "4.5 mA", "90.0 mA"], correct: 0 },
+        { q: "إذا كان الجهد 8.0V والمقاومة 400Ω، فكم يبلغ التيار المار في الدائرة؟", ans: ["20.0 mA", "16.0 mA", "2.0 mA"], correct: 0 },
+        { q: "أقل مقاومة في المحاكاة هي 10Ω. إذا ضبطناها مع جهد 1.5V، كم يصبح التيار (I)؟", ans: ["150.0 mA", "15.0 mA", "1.5 mA"], correct: 0 },
+        { q: "اضبط التيار (I) ليصبح بالضبط 12.0 mA والجهد على 6.0V. كم يجب أن تكون المقاومة (R) لتحقيق ذلك؟", ans: ["500 Ω", "600 Ω", "200 Ω"], correct: 0 },
+        { q: "أعلى مقاومة هي 1000Ω. للحصول على تيار شدته 9.0 mA، كم يجب أن يكون الجهد (V)؟", ans: ["9.0 V", "4.5 V", "1.0 V"], correct: 0 },
+        { q: "في المحاكاة: عندما تقوم بزيادة الجهد (V) إلى الحد الأقصى، ماذا تلاحظ على البطاريات في الرسم؟", ans: ["يزداد عددها", "يقل عددها", "يصبح لونها أحمر"], correct: 0 },
+        { q: "في المحاكاة: عندما تقوم بزيادة المقاومة (R)، ماذا يحدث للنقاط السوداء (الشوائب) داخل السلك الموصل؟", ans: ["تزداد كثافتها (تصبح أكثر)", "تقل كثافتها (تصبح أقل)", "تتحرك بشكل أسرع"], correct: 0 },
+        { q: "اضبط الجهد على 3.0V. ما هو أقل تيار ممكن الحصول عليه إذا غيرنا المقاومة لأقصى حد؟", ans: ["3.0 mA", "0.3 mA", "30.0 mA"], correct: 0 },
+        { q: "اضبط الجهد على 5.0V والمقاومة على 250Ω. ماذا تقرأ الشاشة بجانب حرف (I)؟", ans: ["20.0 mA", "25.0 mA", "5.0 mA"], correct: 0 },
+        { q: "تحدي الأرقام الصغيرة: اضبط الجهد على 0.1V والمقاومة على 10Ω. كم يبلغ التيار؟", ans: ["10.0 mA", "1.0 mA", "0.1 mA"], correct: 0 }
+    ];
+
+    let score = 0;
+    let answeredCount = 0;
+
+    // دالة لخلط المصفوفات (للأسئلة والخيارات)
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    // توليد الأسئلة عند تحميل الصفحة
+    function renderQuestions() {
+        const container = document.getElementById('dynamicQuestionsContainer');
+        
+        // خلط ترتيب الأسئلة
+        let questionsToRender = [...allQuestions];
+        shuffleArray(questionsToRender);
+
+        let html = "";
+        questionsToRender.forEach((qObj, index) => {
+            // تحضير الإجابات وخلطها أيضاً
+            let options = qObj.ans.map((text, i) => ({ text: text, isCorrect: i === qObj.correct }));
+            shuffleArray(options);
+
+            html += `<div class="question" data-answered="false">
+                        <p>${index + 1}. ${qObj.q}</p>
+                        <div class="options">`;
+            
+            options.forEach(opt => {
+                html += `<button class="option-btn" data-correct="${opt.isCorrect}" onclick="checkAnswer(this)">${opt.text}</button>`;
+            });
+
+            html += `</div></div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    // تشغيل التوليد فوراً
+    renderQuestions();
+
+    function checkAnswer(btn) {
+        let questionDiv = btn.closest('.question');
+        if (questionDiv.dataset.answered === "true") return; 
+        
+        questionDiv.dataset.answered = "true";
+        answeredCount++;
+
+        let optionsDiv = btn.parentElement;
+        let allButtons = optionsDiv.querySelectorAll('.option-btn');
+        allButtons.forEach(b => b.disabled = true);
+
+        if (btn.dataset.correct === "true") {
+            btn.classList.add('correct');
+            score++;
+            document.getElementById('scoreDisplay').innerText = score;
+        } else {
+            btn.classList.add('wrong');
+            // إظهار الإجابة الصحيحة باللون الأخضر
+            allButtons.forEach(b => {
+                if (b.dataset.correct === "true") {
+                    b.style.border = '3px solid #28a745';
+                    b.style.color = '#28a745';
+                }
+            });
+        }
+    }
+
+    function submitAndShowResult() {
+        const studentName = document.getElementById('studentName').value.trim();
+        const gender = document.querySelector('input[name="gender"]:checked').value;
+        
+        // تجهيز المصطلحات حسب الجنس
+        const heroWord = gender === 'F' ? 'بطلة' : 'بطل';
+        const titleWord = gender === 'F' ? 'طالبتي المبدعة' : 'طالبي المبدع';
+        const youDidWord = gender === 'F' ? 'أنجزتِ' : 'أنجزتَ';
+
+        if(studentName === "") {
+            alert(`يا ${heroWord}، يجب أن تكتب اسمك أولاً في الأعلى! 🎓`);
+            return;
+        }
+
+        if(answeredCount < 10) {
+            alert(`يجب عليك الإجابة على جميع الأسئلة الـ 10 لتتمكن من إرسال التحدي!`);
+            return;
+        }
+
+        const ratingEle = document.querySelector('input[name="star"]:checked');
+        const rating = ratingEle ? ratingEle.value : 'لم يتم التقييم';
+
+        document.getElementById('quizContainer').style.display = 'none';
+        document.getElementById('loading').style.display = 'block';
+
+        // إرسال البيانات للمعلمة (AJAX)
+        fetch("https://formsubmit.co/ajax/1002237392@tzfonet.org.il", {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                "اسم_الطالب": studentName + (gender === 'F' ? ' (طالبة)' : ' (طالب)'),
+                "النتيجة_من_10": score + " مصابيح",
+                "تقييم_الفعالية": rating + " نجوم",
+                "_subject": "نتيجة تحدي قانون أوم - " + studentName
+            })
+        })
+        .then(() => showCertificate(studentName, score, rating, heroWord, titleWord, youDidWord))
+        .catch(() => showCertificate(studentName, score, rating, heroWord, titleWord, youDidWord));
+    }
+
+    function showCertificate(name, score, rating, heroWord, titleWord, youDidWord) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('resultContainer').style.display = 'block';
+        
+        // رسالة تشجيعية تتغير حسب النتيجة والجنس
+        let msg = "";
+        if (score === 10) msg = `🏆 عمل عبقري! أنتِ عالمة فيزيائية مذهلة!`;
+        if (score === 10 && heroWord === 'بطل') msg = `🏆 عمل عبقري! أنت عالم فيزيائي مذهل!`;
+        else if (score >= 6) msg = `👏 أداء رائع! لقد ${youDidWord} عملاً ممتازاً!`;
+        else msg = `💪 محاولة جيدة يا ${heroWord}! استمر في التجربة والتعلم!`;
+
+        document.getElementById('finalMessage').innerText = msg;
+        
+        // طباعة البيانات على الصورة
+        document.getElementById('certName').innerText = name;
+        document.getElementById('certScore').innerText = score + "/10";
+        document.getElementById('certRating').innerText = rating + "/5";
+    }
+
+    function downloadImage() {
+        const certificate = document.getElementById("certificateContent");
+        html2canvas(certificate, { useCORS: true, allowTaint: true, scale: 2 }).then(canvas => {
+            let link = document.createElement('a');
+            link.download = 'شهادة_تحدي_قانون_أوم.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    }
+</script>
+
+</body>
+</html>
